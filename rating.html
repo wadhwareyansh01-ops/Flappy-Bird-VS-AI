@@ -29,6 +29,21 @@
     </form>
         <script>
             const stars= document.querySelectorAll(".star"),rating=document.getElementById("rating"),msg=document.getElementById("alrt"),f=document.getElementById("formfb");
+             stars.forEach((s, i) => s.onclick = () => {
+    rating.value = i + 1;
+    stars.forEach((x, j) => x.classList.toggle("on", j <= i));
+  });
+
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (!rating.value) return msg.textContent = "Please select your stars!";
+    const r = await fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } })
+      .catch(() => null);
+    if (r && r.ok) {
+      msg.textContent = "⭐ Thanks for your feedback!";
+      setTimeout(() => location.href = "index.html", 1800);
+    } else msg.textContent = "Something went wrong. Try again.";
+  };
         </script>
     </body>
 </html>
