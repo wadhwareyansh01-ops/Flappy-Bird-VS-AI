@@ -48,8 +48,11 @@
   f.onsubmit = async e => {
     e.preventDefault();
     if (!rating.value) return msg.textContent = "Please select your stars!";
-    const r = await fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } })
-      .catch(() => null);
+    const r = await fetch(f.action, {
+  method: "POST",
+  headers: { "Content-Type": "application/json", Accept: "application/json" },
+  body: JSON.stringify(Object.fromEntries(new FormData(f)))
+}).catch(() => null);
     if (r && r.ok) {
       msg.textContent = "⭐ Thanks for your feedback!";
       setTimeout(() => location.href = "index.html", 1800);
