@@ -53,7 +53,10 @@
     if (r && r.ok) {
       msg.textContent = "⭐ Thanks for your feedback!";
       setTimeout(() => location.href = "index.html", 1800);
-    } else msg.textContent = "Something went wrong. Try again.";
+    } else {
+  const d = r ? await r.json().catch(() => ({})) : {};
+  msg.textContent = d.error || (d.errors && d.errors.map(e => e.message).join(", ")) || "Something went wrong. Try again.";
+}
   };
         </script>
     </body>
